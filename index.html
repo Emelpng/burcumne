@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burç Rehberi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #1A202C; /* Koyu arka plan */
+            color: #E2E8F0; /* Açık metin rengi */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        .container-wrapper {
+            background: linear-gradient(135deg, #2D3748 0%, #1A202C 100%); /* Koyu tonlarda gradient */
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 1200px;
+            width: 100%;
+        }
+        .full-horoscope-section {
+            background-color: rgba(30, 41, 59, 0.95); /* Burç kutusu için koyu renk */
+            padding: 2rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-wrapper p-6 md:p-12">
+        <header class="text-center mb-10">
+            <h1 class="text-white text-5xl md:text-6xl font-extrabold mb-2 leading-tight">Canım Burcum 💖</h1>
+            <p class="text-white text-xl md:text-2xl font-medium opacity-90">Karakterin, aşkın ve uyumun hakkında her şey burada!</p>
+        </header>
+
+        <div id="horoscope-list">
+            <!-- Burçların tüm detayları buraya JavaScript ile eklenecek -->
+        </div>
+    </div>
+
+    <script>
+        // Burç verilerini tutan JavaScript dizisi
+        const zodiacSigns = [
+            { id: 'koc', name: 'Koç', emoji: '♈', dateRange: '21 Mart - 19 Nisan', character: 'Aşkım, sen tam bir enerji bombasısın! Hiç durmadan koşar, hedefine odaklanır ve lider ruhunla herkesi peşinden sürüklersin. Bazen sabırsız olabilirsin ama bu halinle bile çok tatlısın. Bir şeye kafanı taktıysan, onu elde edene kadar durmazsın.',
+                compatible: [{ name: 'Aslan', reason: 'İkiniz de ateş burcusunuz, bu da ilişkinizi alev alev yapar! Birlikte harika maceralara atılır, birbirinize ilham verirsiniz. Koç\'un enerjisi Aslan\'ın gururunu besler, Aslan\'ın cömertliği de Koç\'a güç verir.' }, { name: 'Yay', reason: 'Ay aşkım, ikiniz de özgürlüğe düşkünsünüz! Beraber dünyayı gezebilir, bol bol eğlenebilirsiniz. Yay\'ın neşesi senin sabırsızlığını törpüler, sen de onu harekete geçirirsin.' }],
+                incompatible: [{ name: 'Yengeç', reason: 'Yengeç çok duygusal ve evcimen, sen ise duramayan bir çılgınsın. Yengeç sana "nereye gidiyoruz" derken, sen "hadi atla" dersin. Bu yüzden anlaşmak biraz zor olabilir.' }, { name: 'Oğlak', reason: 'Oğlak ciddi ve planlı bir sevgili arar, sen ise anı yaşamayı seversin. Onun kuralları senin özgür ruhunu boğabilir, bu da çatışmalara yol açar canım.' }]
+            },
+            { id: 'boga', name: 'Boğa', emoji: '♉', dateRange: '20 Nisan - 20 Mayıs', character: 'Cicim, sen güvenin ve huzurun sembolüsün! Hayatında istikrarı, konforu ve lüksü seversin. Yemek, uyku ve sevdiklerin... Hayat senin için tam bir keyif. İnatçı olabilirsin ama bu senin ne kadar kararlı olduğunu gösterir, unutma.',
+                compatible: [{ name: 'Başak', reason: 'İkiniz de toprak grubusunuz ve hayata ayaklarınız yere basarak bakarsınız. Başak\'ın düzenli hayatı sana güven verir, senin sadakatin de ona huzur. Tam evlenilecek insanlarsınız!' }, { name: 'Balık', reason: 'Balık\'ın hayalperest dünyası senin realistliğinle birleşince çok güzel bir denge oluşur. Balık sana romantizm katar, sen de onun hayatına istikrar getirirsin.' }],
+                incompatible: [{ name: 'Kova', reason: 'Kova özgürlüğüne düşkün ve her an farklı bir şey yapmak isterken, sen alıştığın düzeni bozmak istemezsin. Bu ikili arasındaki kopukluk, ilişkinin yürümesini zorlaştırabilir.' }, { name: 'Aslan', reason: 'İkiniz de çok inatçısınız ve liderlik savaşları yaşayabilirsiniz. Kimin dediği olacak diye birbirinizi yorabilirsiniz canım.' }]
+            },
+            { id: 'ikizler', name: 'İkizler', emoji: '♊', dateRange: '21 Mayıs - 20 Haziran', character: 'Canım benim, sen iki farklı insan gibisin! Bir an çok konuşkan ve eğlenceli, diğer an ise düşünceli ve sessiz olabilirsin. Meraklı ruhun sayesinde her şeyi öğrenmek istersin. Bazen kararsız kalabilirsin, ama bu senin çok yönlü olduğunu gösterir.',
+                compatible: [{ name: 'Terazi', reason: 'İkiniz de hava burcusunuz ve entelektüel sohbetlere bayılırsınız. Birlikte sıkılmazsınız, her an yeni bir konu bulursunuz. Terazi\'nin uyum arayışı senin değişken ruhuna iyi gelir.' }, { name: 'Kova', reason: 'Senin gibi özgürlüğüne düşkün birisiyle tanıştın! Kova\'nın ilginç fikirleri senin merakını tetikler, ikiniz de birbirinizin alanına saygı duyarsınız.' }],
+                incompatible: [{ name: 'Başak', reason: 'Başak düzeni ve planı severken, senin spontane hayatın onu yorar. Başak senin kararsızlığına dayanamayabilir, bu da ufak tefek tartışmalara yol açabilir canım.' }, { name: 'Oğlak', reason: 'Oğlak sana çok sıkıcı ve kuralcı gelebilir. O sorumluluk peşinde koşarken, sen eğlence ararsın. Bu yüzden ortak bir noktada buluşmak zor olur.' }]
+            },
+            { id: 'yengec', name: 'Yengeç', emoji: '♋', dateRange: '21 Haziran - 22 Temmuz', character: 'Aşkım, sen tam bir anne/baba şefkatine sahipsin! Sevdiklerini korur, kollar ve onlar için her şeyi yaparsın. Duygusal dünyan çok zengin ama bazen alıngan olabilirsin. Evinde ve sevdiklerinle olmak senin için en büyük mutluluk.',
+                compatible: [{ name: 'Akrep', reason: 'İkiniz de su grubusunuz ve çok duygusalsınız. Birbirinizin duygularını anlar ve derin bir bağ kurarsınız. Akrep\'in tutkusu senin şefkatinle birleşince ortaya efsane bir aşk çıkar.' }, { name: 'Balık', reason: 'Balık\'ın hayal dünyası senin romantik ruhuna hitap eder. İkiniz de çok hassas olduğunuz için birbirinize çok iyi davranırsınız. Harika bir uyum yakalarsınız.' }],
+                incompatible: [{ name: 'Koç', reason: 'Koç hızlı ve hareketli bir hayat isterken, sen daha sakin ve düzenli bir hayat ararsın. Onun aceleciliği seni kırabilir, senin alınganlığın da onu boğabilir.' }, { name: 'Terazi', reason: 'Terazi kavga etmekten kaçar ve her zaman uyum arar. Sen ise duygusal bir tartışma istediğinde Terazi bu durumdan rahatsız olabilir. Bu yüzden anlaşmak zor olur canım.' }]
+            },
+            { id: 'aslan', name: 'Aslan', emoji: '♌', dateRange: '23 Temmuz - 22 Ağustos', character: 'Aşkım benim, sen doğal bir kralsın! Özgüvenin tavan, yaratıcılığın sınır tanımıyor. Herkesin dikkatini çekmeyi ve takdir edilmeyi seversin. Cömert bir kalbin var ama gururuna çok düşkünsün. Unutma, o parlak gülüşünle herkesi kendine aşık edersin!',
+                compatible: [{ name: 'Koç', reason: 'İkiniz de ateş burcusunuz ve enerjiniz birbirine çok iyi gelir. Birlikte her türlü maceraya atılır, hayatı doya doya yaşarsınız. İlişkiniz tutku dolu olur.' }, { name: 'Yay', reason: 'Yay\'ın neşeli ve özgür ruhu senin liderliğinle birleşince muhteşem bir ikili olursunuz. İkiniz de sosyal olmayı sevdiğiniz için partilerin en gözde çifti olursunuz.' }],
+                incompatible: [{ name: 'Boğa', reason: 'Boğa inatçı ve baskın bir burçtur, sen de öyle. İkiniz de yönetmek istediğiniz için sürekli çatışmalar yaşayabilirsiniz. Kimin dediği olacak diye birbirinizi yorabilirsiniz canım.' }, { name: 'Akrep', reason: 'Akrep kontrolü ele almak isterken, sen de sahnenin ortasında olmak istersin. İkinizin de egoları çok yüksek olduğu için güç savaşları kaçınılmaz olabilir.' }]
+            },
+            { id: 'basak', name: 'Başak', emoji: '♍', dateRange: '23 Ağustos - 22 Eylül', character: 'Canım, sen tam bir mükemmeliyetçisin! Hayatındaki her detayı planlar, organize eder ve düzenlersin. Pratik zekan sayesinde her sorunu çözersin. Bazen çok eleştirel olabilirsin ama bunun tek sebebi her şeyin en iyisi olmasını istemen.',
+                compatible: [{ name: 'Boğa', reason: 'İkiniz de toprak grubusunuz ve hayata gerçekçi bakarsınız. Senin düzenli yapın Boğa\'ya güven verir, onun sadakati de sana. Ortak hedefler belirleyip birlikte harika bir hayat kurabilirsiniz.' }, { name: 'Oğlak', reason: 'Oğlak\'ın hırsı senin çalışkanlığınla birleşince tam bir "power couple" olursunuz. Birlikte her zorluğun üstesinden gelir, kariyer ve para konularında da birbirinize destek olursunuz.' }],
+                incompatible: [{ name: 'İkizler', reason: 'İkizler anlık kararlar almayı severken, sen her şeyi planlamak istersin. Onun değişken ruhu senin düzenini alt üst edebilir, bu da seni çok yorar.' }, { name: 'Yay', reason: 'Yay özgür ruhlu ve maceraperesttir, sen ise rutini seversin. Onun plansızlığı senin için tam bir kabus olabilir.' }]
+            },
+            { id: 'terazi', name: 'Terazi', emoji: '♎', dateRange: '23 Eylül - 22 Ekim', character: 'Aşkım, sen tam bir denge ve güzellik aşığısın! Hayatında uyumu, sanatı ve estetiği ararsın. Herkesi mutlu etmek istersin ama bu yüzden bazen kararsız kalabilirsin. Çok naziksin ve harika bir dinleyicisin.',
+                compatible: [{ name: 'İkizler', reason: 'İkiniz de hava burcusunuz ve entelektüel sohbetlere bayılırsınız. Birlikte sıkılmazsınız, her an yeni bir konu bulursunuz. Terazi\'nin uyum arayışı senin değişken ruhuna iyi gelir.' }, { name: 'Kova', reason: 'Kova\'nın sıra dışı fikirleri senin adil ruhunla birleşince çok ilginç bir ilişki ortaya çıkar. Birlikte dünyayı daha iyi bir yer yapmayı hayal edersiniz.' }],
+                incompatible: [{ name: 'Koç', reason: 'Koç direkt ve hızlı hareket ederken, sen her şeyi düşünerek karar vermek istersin. Onun aceleciliği seni strese sokabilir, bu da aranızda gerginlik yaratır.' }, { name: 'Yengeç', reason: 'Yengeç aşırı duygusal ve evine bağlıdır, sen ise daha sosyal ve dışa dönüksün. Onun duygusal yoğunluğu seni yorabilir, sen de onu yalnız bırakıyormuş gibi hissettirebilirsin.' }]
+            },
+            { id: 'akrep', name: 'Akrep', emoji: '♏', dateRange: '23 Ekim - 21 Kasım', character: 'Cicim, sen çok gizemli ve tutkulusun! Dışarıdan soğuk görünsen de içinde fırtınalar kopar. Sezgilerin çok kuvvetlidir ve yalanı anında yakalarsın. Sevdiklerine karşı çok sadık ve koruyucusun.',
+                compatible: [{ name: 'Yengeç', reason: 'İkiniz de su grubusunuz ve duygularınız çok derin. Birbirinize tam anlamıyla bağlanırsınız. Akrep\'in tutkulu aşkı Yengeç\'in şefkatiyle birleşince ortaya unutulmaz bir aşk hikayesi çıkar.' }, { name: 'Balık', reason: 'Balık\'ın hayal gücü senin gizemli dünyana çok iyi gelir. İkiniz de empati yeteneği yüksek olduğunuz için birbirinizi çok iyi anlar ve beslersiniz.' }],
+                incompatible: [{ name: 'Aslan', reason: 'Aslan dikkat çekmeyi severken, sen arka planda kalmayı tercih edersin. İkiniz de kontrolü ele almak istediğiniz için ego savaşları yaşayabilirsiniz. Bu da ilişkinin yürümesini zorlaştırabilir.' }, { name: 'Kova', reason: 'Kova duygusal mesafeyi korurken, sen derin bir bağ kurmak istersin. Onun özgür ruhu senin kıskançlığını tetikleyebilir.' }]
+            },
+            { id: 'yay', name: 'Yay', emoji: '♐', dateRange: '22 Kasım - 21 Aralık', character: 'Canım, sen tam bir dünya vatandaşı gibisin! Özgürlüğüne düşkün, maceraperest ve iyimsersin. Keşfetmeye ve yeni şeyler öğrenmeye bayılırsın. Bazen patavatsız olabilirsin ama bunu art niyetle yapmadığını herkes bilir.',
+                compatible: [{ name: 'Koç', reason: 'İkiniz de ateş burcusunuz ve enerjiniz hiç bitmez. Birlikte dünyanın dört bir yanını gezebilir, bol bol eğlenebilirsiniz. Koç seni harekete geçirir, sen de onu mutlu edersin.' }, { name: 'Aslan', reason: 'Aslan\'ın liderliği senin neşeli ruhunla birleşince muhteşem bir ikili olursunuz. İkiniz de sosyal olmayı sevdiğiniz için partilerin en gözde çifti olursunuz.' }],
+                incompatible: [{ name: 'Boğa', reason: 'Senin plansız hayatın Boğa\'nın düzenini bozar. Sen "Hadi şimdi bir yere gidelim" derken, o "Benim planım var" diyebilir. Bu durum ilişkinizi yıpratır.' }, { name: 'Başak', reason: 'Başak detaycı ve kuralcıdır, sen ise özgürlüğüne düşkünsün. Onun eleştirileri seni çok rahatsız edebilir, bu yüzden anlaşmak zor olur.' }]
+            },
+            { id: 'oglak', name: 'Oğlak', emoji: '♑', dateRange: '22 Aralık - 19 Ocak', character: 'Canım benim, sen çok hırslı ve çalışkansın! Hayatında her şeyin bir planı ve programı vardır. Hedeflerine ulaşmak için durmadan çalışır ve sonunda başarırsın. Dışarıdan ciddi görünebilirsin ama içinde çok yumuşak bir kalp var.',
+                compatible: [{ name: 'Boğa', reason: 'İkiniz de toprak grubusunuz ve sadakate çok önem verirsiniz. Birlikte hayallerinizdeki evi kurar, sağlam bir ilişki yaşarsınız. Boğa\'nın konforu senin disiplinine iyi gelir.' }, { name: 'Başak', reason: 'Senin hırsın, Başak\'ın düzenli yapısıyla birleşince ortaya muhteşem bir uyum çıkar. İkiniz de çalışkan olduğunuz için birbirinizi motive eder, harika bir ekip olursunuz.' }],
+                incompatible: [{ name: 'Koç', reason: 'Koç\'un aceleci ve plansız yapısı senin için tam bir kabus olabilir. Onun hareketliliği senin ciddiyetinle çatışır, bu yüzden ortak bir noktada buluşmak zor olur.' }, { name: 'Yengeç', reason: 'Yengeç çok duygusal, sen ise daha mantıksalsın. Onun duygusal yoğunluğu seni yorabilir, senin mesafeli halin de onu üzebilir.' }]
+            },
+            { id: 'kova', name: 'Kova', emoji: '♒', dateRange: '20 Ocak - 18 Şubat', character: 'Aşkım, sen tam bir marjinal kraliçesin/kralısın! Yenilikçi, özgür ve sıra dışı bir kişiliğin var. Kendi bildiğini okur, kimseye benzemezsin. Zeki fikirlerinle herkesi etkiler, ama bazen duygusal olarak mesafeli olabilirsin.',
+                compatible: [{ name: 'İkizler', reason: 'İkiniz de hava burcusunuz ve birbirinizi anlarsınız. İkizler\'in merakı senin yenilikçi fikirlerinle birleşince çok ilginç bir ilişki ortaya çıkar. Birlikte asla sıkılmazsınız.' }, { name: 'Terazi', reason: 'Terazi\'nin uyum arayışı senin özgür ruhuna iyi gelir. Birlikte entelektüel sohbetler eder, sosyal aktivitelere katılırsınız. İdeal bir dostluk ve aşk ilişkisi yaşarsınız.' }],
+                incompatible: [{ name: 'Boğa', reason: 'Boğa rutini ve istikrarı severken, senin plansız ve değişken hayatın onu rahatsız eder. İkinizin de hayata bakışı çok farklı olduğu için anlaşmak zordur.' }, { name: 'Akrep', reason: 'Senin duygusal olarak mesafeli halin Akrep\'in tutkulu ve derin bağlanma isteğiyle çatışır. O sürekli bağ kurmak isterken sen özgür kalmak istersin.' }]
+            },
+            { id: 'balik', name: 'Balık', emoji: '♓', dateRange: '19 Şubat - 20 Mart', character: 'Canım benim, sen tam bir rüya dünyasında yaşıyorsun! Çok merhametli, duyarlı ve hayalperestsin. Sanata ve ruhsal konulara çok düşkünsün. Bazen gerçeklerden kaçmak isteyebilirsin ama bu senin hassas kalbini koruma şeklin.',
+                compatible: [{ name: 'Yengeç', reason: 'İkiniz de su grubusunuz ve birbirinizin duygularını mükemmel anlarsınız. Birlikte romantik ve huzurlu bir ilişki yaşarsınız. Birbirinize bol bol sevgi gösterirsiniz.' }, { name: 'Akrep', reason: 'Akrep\'in gizemli ve tutkulu dünyası senin hayal gücünle birleşince ortaya çok çekici bir aşk çıkar. Akrep seni korur, sen de ona şefkat verirsin.' }],
+                incompatible: [{ name: 'İkizler', reason: 'İkizler çok değişken ve yüzeyseldir, sen ise derin duygular ararsın. Onun çok yönlü hayatı senin hassas ruhunu yorabilir.' }, { name: 'Kova', reason: 'Kova mantıksal ve mesafelidir, sen ise duygusal bir bağ kurmak istersin. O özgürlüğüne düşkünken, sen sevgiyi ararsın. Bu durum anlaşmazlıklara yol açar.' }]
+            }
+        ];
+
+        const horoscopeListContainer = document.getElementById('horoscope-list');
+
+        function renderAllHoroscopes() {
+            horoscopeListContainer.innerHTML = '';
+            zodiacSigns.forEach(sign => {
+                const section = document.createElement('div');
+                section.className = 'full-horoscope-section';
+                
+                // Uyumlu burçları listeleme
+                const compatibleHtml = sign.compatible.map(item => `
+                    <li class="flex items-start mb-2">
+                        <i class="fas fa-heart text-green-500 mr-2 mt-1"></i>
+                        <div>
+                            <span class="font-semibold text-pink-400">${item.name}</span>: ${item.reason}
+                        </div>
+                    </li>
+                `).join('');
+
+                // Uyumsuz burçları listeleme
+                const incompatibleHtml = sign.incompatible.map(item => `
+                    <li class="flex items-start mb-2">
+                        <i class="fas fa-heart-broken text-red-400 mr-2 mt-1"></i>
+                        <div>
+                            <span class="font-semibold text-pink-400">${item.name}</span>: ${item.reason}
+                        </div>
+                    </li>
+                `).join('');
+
+                // Tüm burç detaylarını oluşturma
+                section.innerHTML = `
+                    <div class="flex items-center space-x-4 mb-6">
+                        <span class="text-5xl md:text-6xl">${sign.emoji}</span>
+                        <div>
+                            <h2 class="text-3xl md:text-4xl font-bold text-pink-400">${sign.name}</h2>
+                            <p class="text-lg text-gray-400">${sign.dateRange}</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg md:text-xl leading-relaxed text-gray-200 mb-8">${sign.character}</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-green-400 mb-3">💖 En Uyumlu Burçlar 💖</h3>
+                            <ul class="text-lg text-gray-300 space-y-4">${compatibleHtml}</ul>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-3">💔 Uzak Durulması Gerekenler 💔</h3>
+                            <ul class="text-lg text-gray-300 space-y-4">${incompatibleHtml}</ul>
+                        </div>
+                    </div>
+                `;
+                horoscopeListContainer.appendChild(section);
+            });
+        }
+
+        window.onload = renderAllHoroscopes;
+    </script>
+</body>
+</html>
